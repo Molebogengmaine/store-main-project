@@ -44,7 +44,7 @@ This implementation extends the starter project with order lookup, customer name
   Orders and products have a many-to-many relationship represented by the order_product join table. The combination of order_id and product_id is unique in the join table so that the same product cannot be associated with the same order more than once.
   DTOs are used for API responses to avoid exposing the complete bidirectional JPA object graph. Order responses contain product summaries, while product responses expose the IDs of associated orders rather than recursively embedding complete orders.
   API
-* NB- I have used Records for Product Request and Response API to minimize boilerplate code
+* NB- I have used Records for DTOs minimize boilerplate code
 
 ### **New API responsible for Products**
 * GET /product — return all products together with their associated order IDs.
@@ -90,3 +90,26 @@ This implementation extends the starter project with order lookup, customer name
 
 **The OpenAPI contract is available through swagger**
 http://localhost:8080/swagger-ui/index.html#/order-controller/createOrder
+
+## **Docker**
+- Docker
+- Docker Compose
+- ### Build and Start the Application
+
+From the project root, run:
+docker compose up --build
+
+Once both containers are running, the API can be tested using:
+
+curl http://localhost:8080/customer
+curl http://localhost:8080/order
+curl http://localhost:8080/product
+
+
+
+
+
+
+Start the Application
+Run:
+docker compose up
